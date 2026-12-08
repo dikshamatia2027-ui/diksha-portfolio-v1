@@ -1,26 +1,111 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --paper: #f3f3e9;
+  --ink: #1c1b1a;
+  --red: #e33529;
+  --red-deep: #9e1f1a;
+  --gutter: clamp(16px, 3vw, 40px);
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-paper: var(--paper);
+  --color-ink: var(--ink);
+  --color-red: var(--red);
+  --font-sans: var(--font-geist);
+  --font-mono: var(--font-mono);
+  --font-display: var(--font-display);
+  --font-hand: var(--font-hand);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  scroll-behavior: smooth;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-geist), "Helvetica Neue", Helvetica, Arial, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+::selection {
+  background: var(--red);
+  color: var(--paper);
+}
+
+/* Big condensed uppercase display type */
+.display {
+  font-family: var(--font-display), Impact, "Arial Narrow", sans-serif;
+  text-transform: uppercase;
+  line-height: 0.92;
+  letter-spacing: 0.005em;
+}
+
+.mono {
+  font-family: var(--font-mono), "SF Mono", Menlo, monospace;
+}
+
+.hand {
+  font-family: var(--font-hand), cursive;
+}
+
+/* Doubled-text hover: the label slides up and an identical copy slides in */
+.roll {
+  position: relative;
+  display: inline-block;
+  overflow: hidden;
+  vertical-align: bottom;
+  line-height: 1.15;
+}
+.roll > span {
+  display: block;
+  transition: transform 0.45s cubic-bezier(0.7, 0, 0.2, 1);
+}
+.roll > span + span {
+  position: absolute;
+  inset: 0;
+  transform: translateY(100%);
+}
+.roll:hover > span:first-child,
+a:hover > .roll > span:first-child,
+button:hover > .roll > span:first-child {
+  transform: translateY(-100%);
+}
+.roll:hover > span + span,
+a:hover > .roll > span + span,
+button:hover > .roll > span + span {
+  transform: translateY(0);
+}
+
+/* Bracket buttons: [ LABEL ] */
+.bracket {
+  font-family: var(--font-mono), monospace;
+  text-transform: uppercase;
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  color: var(--red);
+  display: inline-flex;
+  gap: 0.6em;
+  align-items: center;
+}
+
+/* Paper grain on the red cards */
+.grain {
+  background-color: var(--red-deep);
+  background-image: radial-gradient(rgba(255, 255, 255, 0.06) 1px, transparent 1px),
+    radial-gradient(rgba(0, 0, 0, 0.12) 1px, transparent 1px);
+  background-size: 3px 3px, 5px 5px;
+  background-position: 0 0, 1px 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  * {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
 }
