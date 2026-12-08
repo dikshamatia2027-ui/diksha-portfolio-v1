@@ -42,6 +42,11 @@ export default async function CaseStudy({ params }: PageProps<"/work/[slug]">) {
             </div>
           </dl>
           <p className="mt-10 max-w-[38rem] text-[20px] leading-relaxed">{p.summary}</p>
+          {p.link && (
+            <a href={p.link.href} target="_blank" rel="noreferrer" className="bracket mt-6">
+              [ <Roll>{p.link.label}</Roll> ]
+            </a>
+          )}
 
           <div className="grain mt-14 aspect-[16/9] w-full overflow-hidden rounded-[10px]">
             {p.image ? (

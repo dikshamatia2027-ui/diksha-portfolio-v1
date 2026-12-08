@@ -11,7 +11,7 @@ const spots = [
   { left: "20%", top: "34%", rotate: 3 },
   { left: "42%", top: "10%", rotate: -2 },
   { left: "62%", top: "36%", rotate: 4 },
-  { left: "78%", top: "8%", rotate: -3 },
+  { left: "73%", top: "8%", rotate: -3 },
 ];
 
 function FlyingCard({ i, progress }: { i: number; progress: MotionValue<number> }) {
